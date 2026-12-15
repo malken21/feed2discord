@@ -17,7 +17,8 @@ const FEEDS: FeedConfig[] = [
     }
 ];
 
-const MAX_RETRIES: number = 5; // 最大再試行回数
+const MAX_RETRIES: number = 1; // 最大再試行回数（実行内の再試行は最小限にし、再試行はトリガー実行の間隔に委ねる）
+const RUN_BUDGET_MS: number = 200000; // 1回の実行の時間予算 (ミリ秒)。超過した処理は次回実行へ繰り越し、プラットフォーム側の強制終了による失敗を防ぐ
 const RETRY_DELAY_MS: number = 3000; // 再送までの遅延時間 (ミリ秒)
 
 interface DiscordPayload {
